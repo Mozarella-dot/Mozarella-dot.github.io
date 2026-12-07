@@ -1,12 +1,10 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { proyectosPublicados } from '../../lib/proyectos';
 
 export async function getStaticPaths() {
-  const publicados = await getCollection(
-    'proyectos',
-    ({ data }) => data.status === 'publicado'
-  );
+  const publicados = await proyectosPublicados();
 
   return publicados.map((entry) => ({
     params: { slug: entry.id },

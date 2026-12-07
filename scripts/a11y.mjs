@@ -44,7 +44,7 @@ const browser = await puppeteer.launch({
 });
 
 let totalViolations = 0;
-let totalPasses = 0;
+let pagesAudited = 0;
 const loaded = [];
 
 try {
@@ -82,7 +82,7 @@ try {
       });
     }, axeTags);
 
-    totalPasses += result.passes.length;
+    pagesAudited += 1;
 
     if (result.violations.length === 0) {
       console.log(`OK      ${route}  (${result.passes.length} reglas, HTTP ${status})`);
@@ -111,6 +111,7 @@ try {
   }, axeTags);
 
   if (mobileResult.violations.length === 0) {
+    pagesAudited += 1;
     console.log(`OK      / (390px)  (${mobileResult.passes.length} reglas)`);
   } else {
     totalViolations += mobileResult.violations.length;
@@ -124,6 +125,6 @@ try {
 }
 
 console.log(
-  `\nResumen: ${totalPasses} comprobaciones superadas, ${totalViolations} violación(es).`
+  `\nResumen: ${pagesAudited} página(s) auditada(s), ${totalViolations} violación(es).`
 );
 process.exit(totalViolations > 0 ? 1 : 0);

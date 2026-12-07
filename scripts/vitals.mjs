@@ -52,6 +52,7 @@ try {
         cls: 0,
         tbt: 0,
         fcp: 0,
+        longtasks: 0,
       };
       // @ts-expect-error almacén de métricas
       window.__vitals = store;
@@ -71,6 +72,7 @@ try {
       new PerformanceObserver((list) => {
         for (const entry of list.getEntries()) {
           store.tbt += Math.max(0, entry.duration - 50);
+          store.longtasks += 1;
         }
       }).observe({ type: 'longtask', buffered: true });
 
@@ -94,9 +96,10 @@ try {
       return { ...window.__vitals };
     });
     results.push({ route, ...metrics });
+    const tbt = metrics.longtasks > 0 ? `${Math.round(metrics.tbt)}ms` : 'n/a (sin tareas largas)';
     console.log(
       `${route}  FCP ${Math.round(metrics.fcp)}ms  LCP ${Math.round(metrics.lcp)}ms  ` +
-        `CLS ${metrics.cls.toFixed(3)}  TBT ${Math.round(metrics.tbt)}ms`
+        `CLS ${metrics.cls.toFixed(3)}  TBT ${tbt}`
     );
     await page.close();
   }
@@ -118,7 +121,9 @@ for (const r of results) {
   const problems = [];
   if (r.lcp > LIMITS.lcp) problems.push(`LCP ${Math.round(r.lcp)}ms > ${LIMITS.lcp}ms`);
   if (r.cls > LIMITS.cls) problems.push(`CLS ${r.cls.toFixed(3)} > ${LIMITS.cls}`);
-  if (r.tbt > LIMITS.tbt) problems.push(`TBT ${Math.round(r.tbt)}ms > ${LIMITS.tbt}ms`);
+  if (r.longtasks > 0 && r.tbt > LIMITS.tbt) {
+    problems.push(`TBT ${Math.round(r.tbt)}ms > ${LIMITS.tbt}ms`);
+  }
 
   if (problems.length > 0) {
     failed += 1;
