@@ -42,7 +42,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       media="(prefers-color-scheme: dark)"
     />
   </head>
-  <body class="min-h-dvh antialiased">
+  <body class="flex min-h-dvh flex-col antialiased">
     <a
       href="#contenido"
       class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-paper-raised focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:text-ink"
@@ -52,7 +52,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
     <SiteHeader />
 
-    <main id="contenido" tabindex="-1">
+    <main id="contenido" class="flex-1" tabindex="-1">
       <slot />
     </main>
 
