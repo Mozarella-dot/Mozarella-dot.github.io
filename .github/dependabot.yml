@@ -7,6 +7,12 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 5
+    ignore:
+      # TypeScript 7 rompe el peer de @astrojs/check. Se sube a mano cuando
+      # Astro lo soporte; un major automático solo genera un PR en rojo.
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
     groups:
       astro:
         patterns:
