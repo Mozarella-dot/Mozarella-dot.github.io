@@ -28,10 +28,21 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      # El binario se descarga con la versión fijada y se verifica contra el
+      # archivo de checksums del release. Se evita la action, que calcula el
+      # rango de commits a escanear y falla cuando el primer commit del repo es
+      # también el primero de la rama.
       - name: gitleaks
-        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          version=8.30.1
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${version}"
+          asset="gitleaks_${version}_linux_x64.tar.gz"
+          curl -sSfL "$base/$asset" -o "/tmp/$asset"
+          curl -sSfL "$base/gitleaks_${version}_checksums.txt" -o /tmp/gitleaks.sha256
+          (cd /tmp && grep "$asset" gitleaks.sha256 | sha256sum -c -)
+          tar -xzf "/tmp/$asset" -C /tmp gitleaks
+          /tmp/gitleaks detect --source . --redact --verbose --exit-code 1
 
   workflows:
     name: Workflows y supply chain
@@ -52,5 +63,9 @@ jobs:
 
       - name: zizmor
         run: |
-          pipx install --quiet "zizmor==1.33.1"
-          "$HOME/.local/bin/zizmor" --min-severity medium .github
+          if command -v pipx >/dev/null 2>&1; then
+            pipx run --spec "zizmor==1.33.1" zizmor --min-severity medium .github
+          else
+            python3 -m pip install --break-system-packages "zizmor==1.33.1"
+            zizmor --min-severity medium .github
+          fi
