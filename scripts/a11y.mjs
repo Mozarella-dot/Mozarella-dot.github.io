@@ -67,6 +67,12 @@ try {
 
   // Fase 2: auditar cada página ya cargada.
   for (const { route, page, status } of loaded) {
+    if (route.includes('404') && status !== 404) {
+      totalViolations += 1;
+      console.log(`FALLA   ${route}  se esperaba HTTP 404 y respondió ${status}`);
+      continue;
+    }
+
     await page.addScriptTag({ path: axePath });
     const result = await page.evaluate(async (tags) => {
       // @ts-expect-error axe se inyecta en tiempo de ejecución

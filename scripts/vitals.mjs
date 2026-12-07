@@ -106,6 +106,15 @@ try {
 
 let failed = 0;
 for (const r of results) {
+  // Un 0 significa que el observer no llegó a medir, no una métrica perfecta.
+  if (r.lcp === 0 || r.fcp === 0) {
+    failed += 1;
+    console.log(
+      `FALLA   ${r.route}  métricas no observadas (FCP ${Math.round(r.fcp)}ms, LCP ${Math.round(r.lcp)}ms)`
+    );
+    continue;
+  }
+
   const problems = [];
   if (r.lcp > LIMITS.lcp) problems.push(`LCP ${Math.round(r.lcp)}ms > ${LIMITS.lcp}ms`);
   if (r.cls > LIMITS.cls) problems.push(`CLS ${r.cls.toFixed(3)} > ${LIMITS.cls}`);

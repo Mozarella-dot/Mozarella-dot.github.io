@@ -24,6 +24,7 @@ npm run preview    # sirve dist/ en http://localhost:4321
 npm run check            # tipos y diagnóstico de Astro
 npm run build            # build de producción
 npm run check:identity   # correos, nombres y rutas fuera de política
+npm run test:identity    # pruebas del gate, con casos limpios y sucios
 npm run a11y             # axe-core contra el preview (necesita `npm run preview`)
 ```
 
@@ -60,7 +61,9 @@ Los archivos que empiezan con `_` no se publican.
 ## Reglas de publicación
 
 - Identidad de commits: `<id>+Mozarella-dot@users.noreply.github.com`, nombre
-  `Mozarella-dot`. Nada de correos personales ni rutas del equipo.
+  `Mozarella-dot`. Nada de correos personales.
+- Nada de rutas absolutas del equipo (`/home/<usuario>/`, `/Users/<usuario>/`)
+  en archivos versionados: el gate las trata como fuga.
 - Sin datos de terceros: identificadores de servidor, credenciales, capturas
   con información de otras personas.
 - Sin secretos: `gitleaks` corre sobre el historial completo en cada push.

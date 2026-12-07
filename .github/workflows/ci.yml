@@ -42,3 +42,6 @@ jobs:
 
       - name: Gate de identidad
         run: npm run check:identity
+
+      - name: Pruebas del gate de identidad
+        run: npm run test:identity

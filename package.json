@@ -13,7 +13,8 @@
     "check:identity": "bash scripts/check-identity.sh",
     "a11y": "node scripts/a11y.mjs",
     "astro": "astro",
-    "vitals": "node scripts/vitals.mjs"
+    "vitals": "node scripts/vitals.mjs",
+    "test:identity": "bash scripts/test-identity-gate.sh"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

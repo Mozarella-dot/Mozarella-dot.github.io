@@ -3,9 +3,9 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 
-const publicados = (await getCollection('proyectos')).sort(
-  (a, b) => a.data.order - b.data.order
-);
+const publicados = (
+  await getCollection('proyectos', ({ data }) => data.status === 'publicado')
+).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <Base

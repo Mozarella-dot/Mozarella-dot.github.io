@@ -3,9 +3,9 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 
-const publicados = (await getCollection('proyectos')).sort(
-  (a, b) => a.data.order - b.data.order
-);
+const publicados = (
+  await getCollection('proyectos', ({ data }) => data.status === 'publicado')
+).sort((a, b) => a.data.order - b.data.order);
 
 const pilares = [
   {
@@ -88,10 +88,10 @@ const pilares = [
       {
         publicados.length > 0 ? (
           <ul class="mt-8 grid gap-6 sm:grid-cols-2">
-            {publicados.slice(0, 4).map((entry) => (
+            {publicados.slice(0, 4).map((entry, i) => (
               <li>
                 <ProjectCard
-                  index={publicados.indexOf(entry) + 1}
+                  index={i + 1}
                   title={entry.data.title}
                   summary={entry.data.summary}
                   stack={entry.data.stack}

@@ -1,14 +1,12 @@
 ---
-/*
-  Plantilla de ficha de proyecto. El loader ignora los archivos que empiezan
-  con guion bajo, así que este archivo no se publica.
-
-  Para publicar una ficha:
-  1. Copiar este archivo a `mi-proyecto.md`.
-  2. Completar los campos y cambiar `status` a `publicado`.
-  3. Verificar que no haya nombres reales, correos, IDs de servidor ni
-     capturas con datos de terceros: `npm run check:identity`.
-*/
+# Plantilla de ficha de proyecto. El loader ignora los archivos que empiezan
+# con guion bajo, así que este archivo no se publica.
+#
+# Para publicar una ficha:
+# 1. Copiar este archivo a `mi-proyecto.md`.
+# 2. Completar los campos y cambiar `status` a `publicado`.
+# 3. Verificar que no haya nombres reales, correos, IDs de servidor ni
+#    capturas con datos de terceros: `npm run check:identity`.
 title: 'Nombre del proyecto'
 summary: 'Una o dos frases: qué problema resuelve y para quién. Sin adjetivos.'
 status: borrador
