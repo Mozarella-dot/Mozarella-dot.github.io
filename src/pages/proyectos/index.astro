@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const publicados = (await getCollection('proyectos')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<Base
+  title="Proyectos — mozarella-dot"
+  description="Proyectos públicos: bots, automatizaciones y herramientas, con su forma de verificarlos."
+>
+  <section class="mx-auto max-w-5xl px-6 pt-16 pb-12">
+    <h1 class="font-serif text-4xl tracking-tight sm:text-5xl">Proyectos</h1>
+    <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-soft">
+      Cada ficha explica el problema, qué hace y cómo se comprueba. Solo entra
+      lo que se puede ejecutar desde un clon limpio.
+    </p>
+  </section>
+
+  <section class="border-t border-line">
+    <div class="mx-auto max-w-5xl px-6 py-12">
+      {
+        publicados.length > 0 ? (
+          <ul class="grid gap-6 sm:grid-cols-2">
+            {publicados.map((entry, i) => (
+              <li>
+                <ProjectCard
+                  index={i + 1}
+                  title={entry.data.title}
+                  summary={entry.data.summary}
+                  stack={entry.data.stack}
+                  href={`/proyectos/${entry.id}/`}
+                />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="max-w-2xl border-l-2 border-accent pl-6">
+            <p class="font-serif text-lg">Nada publicado todavía.</p>
+            <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+              Las fichas están en borrador. La primera tanda necesita limpieza
+              previa: quitar identificadores de servidor, credenciales y
+              cualquier dato de terceros.
+            </p>
+            <p class="mt-4 font-mono text-xs text-ink-soft">
+              Esta página no está vacía por falta de trabajo.
+            </p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</Base>

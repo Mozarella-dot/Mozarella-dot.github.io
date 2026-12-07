@@ -1,0 +1,79 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const publicados = await getCollection(
+    'proyectos',
+    ({ data }) => data.status === 'publicado'
+  );
+
+  return publicados.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, summary, stack, repo, demo } = entry.data;
+---
+
+<Base title={`${title} — mozarella-dot`} description={summary}>
+  <article class="mx-auto max-w-3xl px-6 pt-16 pb-8">
+    <p class="font-mono text-xs tracking-widest text-ink-soft uppercase">
+      Proyecto
+    </p>
+    <h1 class="mt-5 font-serif text-4xl leading-tight tracking-tight sm:text-5xl">
+      {title}
+    </h1>
+    <p class="mt-4 text-base leading-relaxed text-ink-soft">{summary}</p>
+
+    {
+      stack.length > 0 && (
+        <ul class="mt-6 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] tracking-wide text-ink-soft uppercase">
+          {stack.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      (repo ?? demo) && (
+        <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm">
+          {repo && (
+            <a
+              class="text-ink no-underline hover:text-accent"
+              href={repo}
+              rel="noopener noreferrer"
+            >
+              Código ↗
+            </a>
+          )}
+          {demo && (
+            <a
+              class="text-ink no-underline hover:text-accent"
+              href={demo}
+              rel="noopener noreferrer"
+            >
+              Demo ↗
+            </a>
+          )}
+        </p>
+      )
+    }
+
+    <div
+      class="prose-mozarella mt-12 border-t border-line pt-10 text-base leading-relaxed [&_h2]:mt-10 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:leading-snug [&_h3]:mt-8 [&_h3]:font-serif [&_h3]:text-xl [&_li]:mt-2 [&_p]:mt-4 [&_p]:text-ink-soft [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_code]:font-mono [&_code]:text-sm [&_a]:text-ink [&_a]:underline [&_a]:decoration-accent [&_a]:underline-offset-4"
+    >
+      <Content />
+    </div>
+
+    <p class="mt-16 font-mono text-xs">
+      <a class="text-ink-soft no-underline hover:text-ink" href="/proyectos/">
+        ← Volver a proyectos
+      </a>
+    </p>
+  </article>
+</Base>

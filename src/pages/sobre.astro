@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+
+const principios = [
+  {
+    title: 'Verificar antes de afirmar',
+    body: 'Un cambio está hecho cuando hay una salida que lo demuestra: el test que pasa, el build verde, la captura del estado real. "Parece bien" no cuenta.',
+  },
+  {
+    title: 'Cambios chicos',
+    body: 'Cortes que se pueden revisar y revertir. Si una entrega no se explica en un párrafo, está grande.',
+  },
+  {
+    title: 'Pruebas como prueba',
+    body: 'Primero el caso que falla, después el arreglo. Las pruebas que solo acompañan código nuevo no prueban nada.',
+  },
+  {
+    title: 'Sin datos de terceros',
+    body: 'Lo que se publica no lleva identificadores de servidor, credenciales ni información de otras personas.',
+  },
+];
+
+const stack = [
+  'Python',
+  'Linux · systemd',
+  'SQLite',
+  'GitHub Actions',
+  'Astro',
+];
+---
+
+<Base
+  title="Sobre — mozarella-dot"
+  description="Cómo trabajo: verificación, cambios chicos, pruebas. Stack y decisiones de este sitio."
+>
+  <section class="mx-auto max-w-3xl px-6 pt-16 pb-10">
+    <h1 class="font-serif text-4xl tracking-tight sm:text-5xl">Sobre</h1>
+    <p class="mt-6 max-w-2xl text-base leading-relaxed text-ink-soft">
+      Este sitio reúne herramientas y automatizaciones que mantengo. No es un
+      currículum: es la parte del trabajo que se puede mostrar sin exponer a
+      nadie más.
+    </p>
+  </section>
+
+  <section class="border-t border-line">
+    <div class="mx-auto max-w-3xl px-6 py-12">
+      <h2 class="font-mono text-xs tracking-widest text-ink-soft uppercase">
+        Cómo trabajo
+      </h2>
+      <dl class="mt-8 space-y-8">
+        {
+          principios.map((item) => (
+            <div>
+              <dt class="font-serif text-lg">{item.title}</dt>
+              <dd class="mt-2 text-sm leading-relaxed text-ink-soft">
+                {item.body}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="border-t border-line">
+    <div class="mx-auto max-w-3xl px-6 py-12">
+      <h2 class="font-mono text-xs tracking-widest text-ink-soft uppercase">
+        Stack
+      </h2>
+      <ul
+        class="mt-6 flex flex-wrap gap-x-4 gap-y-2 font-mono text-sm text-ink-soft"
+      >
+        {stack.map((item) => <li>{item}</li>)}
+      </ul>
+      <p class="mt-6 max-w-2xl text-sm leading-relaxed text-ink-soft">
+        La elección es por aburrimiento, no por moda: pocas piezas, cada una
+        reemplazable, y un despliegue que se entiende leyendo un archivo.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-line">
+    <div class="mx-auto max-w-3xl px-6 py-12">
+      <h2 class="font-mono text-xs tracking-widest text-ink-soft uppercase">
+        Este sitio
+      </h2>
+      <ul class="mt-6 space-y-2 text-sm leading-relaxed text-ink-soft">
+        <li>HTML estático generado en el build. Sin servidor y sin base de datos.</li>
+        <li>Sin cookies, sin analítica y sin fuentes externas.</li>
+        <li>Publicado desde el repositorio con GitHub Pages.</li>
+        <li>Auditado con herramientas automáticas antes de cada cambio.</li>
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,135 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const publicados = (await getCollection('proyectos')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const pilares = [
+  {
+    title: 'Bots y comunidad',
+    body: 'Moderación, roles y flujos de Discord. Servicios que sobreviven a reinicios, con pruebas y límites explícitos.',
+  },
+  {
+    title: 'Automatización del sistema',
+    body: 'Linux, servicios y tareas programadas. Menos pasos manuales y una comprobación real de que el paso ocurrió.',
+  },
+  {
+    title: 'Herramientas y datos',
+    body: 'Utilidades chicas para un problema concreto: conversión, informes y contenido.',
+  },
+];
+---
+
+<Base
+  title="mozarella-dot — software que corre solo"
+  description="Bots, automatizaciones del sistema y herramientas pequeñas. Python, Linux y verificación real."
+>
+  <section class="mx-auto max-w-5xl px-6 pt-20 pb-16 sm:pt-28">
+    <p
+      class="font-mono text-xs tracking-widest text-ink-soft uppercase"
+    >
+      Sitio personal
+    </p>
+    <h1
+      class="mt-6 max-w-3xl font-serif text-4xl leading-[1.05] tracking-tight sm:text-6xl"
+    >
+      Software que corre solo y se puede verificar.
+    </h1>
+    <p class="mt-6 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg">
+      Bots, automatizaciones del sistema y herramientas pequeñas. Construidas
+      para funcionar sin supervisión y para demostrar que funcionan: pruebas,
+      integración continua y un registro de lo que cambia.
+    </p>
+    <p class="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm">
+      <a class="text-ink no-underline hover:text-accent" href="/proyectos/">
+        Ver proyectos →
+      </a>
+      <a class="text-ink no-underline hover:text-accent" href="/sobre/">
+        Cómo trabajo →
+      </a>
+    </p>
+  </section>
+
+  <section class="border-t border-line">
+    <div class="mx-auto max-w-5xl px-6 py-16">
+      <h2 class="font-mono text-xs tracking-widest text-ink-soft uppercase">
+        Qué hago
+      </h2>
+      <ul class="mt-8 grid gap-10 sm:grid-cols-3">
+        {
+          pilares.map((pilar) => (
+            <li>
+              <h3 class="font-serif text-lg">{pilar.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+                {pilar.body}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="border-t border-line">
+    <div class="mx-auto max-w-5xl px-6 py-16">
+      <div class="flex flex-wrap items-baseline justify-between gap-4">
+        <h2 class="font-mono text-xs tracking-widest text-ink-soft uppercase">
+          Proyectos
+        </h2>
+        <a
+          class="font-mono text-xs text-ink no-underline hover:text-accent"
+          href="/proyectos/">Ver todos →</a
+        >
+      </div>
+
+      {
+        publicados.length > 0 ? (
+          <ul class="mt-8 grid gap-6 sm:grid-cols-2">
+            {publicados.slice(0, 4).map((entry) => (
+              <li>
+                <ProjectCard
+                  index={publicados.indexOf(entry) + 1}
+                  title={entry.data.title}
+                  summary={entry.data.summary}
+                  stack={entry.data.stack}
+                  href={`/proyectos/${entry.id}/`}
+                />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="mt-8 max-w-2xl border-l-2 border-accent pl-6">
+            <p class="font-serif text-lg">Nada publicado todavía.</p>
+            <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+              Hay piezas en preparación. Se publican cuando cumplen la misma
+              regla: se ejecutan desde un clon limpio y no contienen datos de
+              terceros.
+            </p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="border-t border-line">
+    <div class="mx-auto max-w-5xl px-6 py-16">
+      <h2 class="font-mono text-xs tracking-widest text-ink-soft uppercase">
+        Contacto
+      </h2>
+      <p class="mt-6 max-w-2xl text-sm leading-relaxed text-ink-soft">
+        El código público está en GitHub. No hay correo en este sitio ni
+        formularios que recojan datos.
+      </p>
+      <p class="mt-4 font-mono text-sm">
+        <a
+          class="text-ink no-underline hover:text-accent"
+          href="https://github.com/Mozarella-dot"
+          rel="noopener noreferrer">github.com/Mozarella-dot ↗</a
+        >
+      </p>
+    </div>
+  </section>
+</Base>
