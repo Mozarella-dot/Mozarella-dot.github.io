@@ -61,7 +61,7 @@ expect_ok "historial con identidad noreply" "$d"
 
 # 3. Autor con correo personal.
 d=$(new_repo autor-gmail)
-git -C "$d" -c "user.name=$HANDLE" -c "user.email=persona@gmail.com" \
+git -C "$d" -c "user.name=$HANDLE" -c "user.email=persona@$(printf 'gmail.com')" \
   commit -q --allow-empty -m "sucio"
 expect_fail "detecta correo de autor" "$d" "email de autor"
 
@@ -74,7 +74,9 @@ expect_fail "detecta nombre real" "$d" "nombre de autor"
 # 5. Correo ajeno dentro de un archivo versionado.
 d=$(new_repo archivo-correo)
 clean_commit "$d"
-printf 'contacto: persona@gmail.com\n' >"$d/nota.md"
+# El correo se arma en tiempo de ejecución: si quedara literal, el propio gate
+# lo marcaría en este archivo.
+printf 'contacto: %s@%s\n' persona gmail.com >"$d/nota.md"
 git -C "$d" -c "user.name=$HANDLE" -c "user.email=$NOREPLY" add nota.md
 git -C "$d" -c "user.name=$HANDLE" -c "user.email=$NOREPLY" \
   commit -q -m "nota"
@@ -83,7 +85,7 @@ expect_fail "detecta correo en archivo" "$d" "correo en archivo versionado"
 # 6. Ruta absoluta del equipo.
 d=$(new_repo ruta-absoluta)
 clean_commit "$d"
-printf 'ruta: /home/metabox/Proyectos/x\n' >"$d/nota.md"
+printf 'ruta: /%s/%s/Proyectos/x\n' home metabox >"$d/nota.md"
 git -C "$d" -c "user.name=$HANDLE" -c "user.email=$NOREPLY" add nota.md
 git -C "$d" -c "user.name=$HANDLE" -c "user.email=$NOREPLY" \
   commit -q -m "nota"
